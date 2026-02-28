@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Создать лотерею ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0f0a1a;
+  --card-bg: #1a1228;
+  --accent: #e8a87c;
+  --accent2: #d4789c;
+  --gold: #f5d680;
+  --text: #f0e6d8;
+  --text-dim: #9a8fb0;
+}
+html, body {
+  min-height: 100dvh; font-family: 'Nunito', sans-serif;
+  background: var(--bg); color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(212,120,156,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(232,168,124,0.10) 0%, transparent 60%),
+    var(--bg);
+}
+
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.star {
+  position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%;
+  animation: twinkle var(--dur) ease-in-out infinite alternate; opacity: 0;
+}
+@keyframes twinkle { from { opacity: 0.1; } to { opacity: var(--max-o, 0.7); } }
+
+.container {
+  position: relative; z-index: 1;
+  max-width: 440px; margin: 0 auto; padding: 32px 20px 48px;
+}
+
+.header { text-align: center; margin-bottom: 36px; animation: fadeDown 0.8s ease-out; }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; } }
+.header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 600; color: var(--gold); margin-bottom: 8px;
+}
+.header p { font-size: 0.95rem; color: var(--text-dim); line-height: 1.5; }
+
+.form-group { margin-bottom: 24px; animation: fadeDown 0.6s ease-out both; }
+.form-group:nth-child(2) { animation-delay: 0.1s; }
+.form-group:nth-child(3) { animation-delay: 0.2s; }
+.form-group:nth-child(4) { animation-delay: 0.3s; }
+.form-group:nth-child(5) { animation-delay: 0.4s; }
+
+.form-label {
+  display: block; font-size: 0.85rem; font-weight: 700;
+  color: var(--text-dim); margin-bottom: 10px; letter-spacing: 0.03em;
+}
+.form-input {
+  width: 100%; padding: 14px 16px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; color: var(--text);
+  font-family: 'Nunito', sans-serif; font-size: 1rem;
+  outline: none; transition: all 0.2s;
+}
+.form-input:focus { border-color: rgba(245,214,128,0.3); background: rgba(255,255,255,0.06); }
+.form-input::placeholder { color: var(--text-dim); opacity: 0.5; }
+
+.toggle-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.toggle-btn {
+  flex: 1; min-width: 0; padding: 12px 8px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; color: var(--text-dim);
+  font-family: 'Nunito', sans-serif; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.25s; text-align: center;
+}
+.toggle-btn:hover { background: rgba(255,255,255,0.07); }
+.toggle-btn.active {
+  background: rgba(245,214,128,0.1); border-color: rgba(245,214,128,0.3); color: var(--gold);
+}
+.toggle-btn .toggle-emoji { display: block; font-size: 1.3rem; margin-bottom: 4px; }
+.toggle-btn .toggle-text { display: block; font-size: 0.75rem; }
+
+.form-textarea {
+  width: 100%; padding: 14px 16px; min-height: 100px; resize: vertical;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; color: var(--text);
+  font-family: 'Nunito', sans-serif; font-size: 0.92rem; line-height: 1.5;
+  outline: none; transition: all 0.2s;
+}
+.form-textarea:focus { border-color: rgba(245,214,128,0.3); background: rgba(255,255,255,0.06); }
+.form-textarea::placeholder { color: var(--text-dim); opacity: 0.5; }
+.hint { margin-top: 6px; font-size: 0.75rem; color: var(--text-dim); opacity: 0.6; }
+
+.generate-btn {
+  display: block; width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  border: none; border-radius: 16px; color: #fff;
+  font-family: 'Nunito', sans-serif; font-size: 1.05rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s; margin-top: 8px;
+  box-shadow: 0 4px 20px rgba(212,120,156,0.3);
+  animation: fadeDown 0.6s ease-out 0.5s both;
+}
+.generate-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(212,120,156,0.4); }
+.generate-btn:active { transform: translateY(0); }
+
+.result-section {
+  display: none; margin-top: 32px; text-align: center; animation: fadeDown 0.6s ease-out;
+}
+.result-section.active { display: block; }
+
+.result-box {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(245,214,128,0.2);
+  border-radius: 16px; padding: 20px 16px; margin-bottom: 16px;
+}
+.result-box .result-label { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 8px; }
+.result-box .result-link { font-size: 0.85rem; color: var(--gold); line-height: 1.5; word-break: break-all; }
+
+.btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px;
+  background: rgba(245,214,128,0.12); border: 1px solid rgba(245,214,128,0.25);
+  border-radius: 14px; color: var(--gold);
+  font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+}
+.copy-btn:hover { background: rgba(245,214,128,0.2); }
+.copy-btn.copied { background: rgba(100,200,100,0.15); border-color: rgba(100,200,100,0.3); color: #8fdf8f; }
+
+.preview-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px;
+  background: rgba(232,168,124,0.1); border: 1px solid rgba(232,168,124,0.25);
+  border-radius: 14px; color: var(--accent);
+  font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; text-decoration: none;
+}
+.preview-btn:hover { background: rgba(232,168,124,0.18); }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <div class="header">
+    <h1>Создать лотерею ✨</h1>
+    <p>Настрой скретч-карточки и отправь ссылку</p>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Имя получателя</label>
+    <input type="text" class="form-input" id="inputName" placeholder="Например, Аня" maxlength="30">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Кому отправляешь?</label>
+    <div class="toggle-row" id="genderRow">
+      <button class="toggle-btn active" data-value="f">
+        <span class="toggle-emoji">👩</span>
+        <span class="toggle-text">Девушке</span>
+      </button>
+      <button class="toggle-btn" data-value="m">
+        <span class="toggle-emoji">👨</span>
+        <span class="toggle-text">Парню</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Настроение</label>
+    <div class="toggle-row" id="toneRow">
+      <button class="toggle-btn" data-value="friend">
+        <span class="toggle-emoji">🤝</span>
+        <span class="toggle-text">Друзья</span>
+      </button>
+      <button class="toggle-btn active" data-value="flirt">
+        <span class="toggle-emoji">😏</span>
+        <span class="toggle-text">Флирт</span>
+      </button>
+      <button class="toggle-btn" data-value="romance">
+        <span class="toggle-emoji">💕</span>
+        <span class="toggle-text">Романтика</span>
+      </button>
+      <button class="toggle-btn" data-value="love">
+        <span class="toggle-emoji">❤️</span>
+        <span class="toggle-text">Любовь</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Финальное задание <span style="opacity:0.5">(необязательно)</span></label>
+    <textarea class="form-textarea" id="inputFinal" placeholder="Например: «Скинь фоточку в маечке 🥺» — если пустое, подберётся случайное задание"></textarea>
+    <div class="hint">Тёплый текст подберётся автоматически, а это — задание после него</div>
+  </div>
+
+  <button class="generate-btn" id="generateBtn">Создать ссылку ✨</button>
+
+  <div class="result-section" id="resultSection">
+    <div class="result-box">
+      <div class="result-label">Ссылка готова — отправь её:</div>
+      <div class="result-link" id="resultLink"></div>
+    </div>
+    <div class="btn-row">
+      <button class="copy-btn" id="copyBtn">📋 Скопировать</button>
+      <a class="preview-btn" id="previewBtn" target="_blank">👀 Превью</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const cont = document.getElementById('stars');
+  for (let i = 0; i < 50; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100+'%'; s.style.top = Math.random()*100+'%';
+    s.style.setProperty('--dur', (1.5+Math.random()*3)+'s');
+    s.style.setProperty('--max-o', (0.3+Math.random()*0.5).toFixed(2));
+    s.style.animationDelay = (Math.random()*3)+'s';
+    if (Math.random()>0.7) { s.style.width='3px'; s.style.height='3px'; }
+    cont.appendChild(s);
+  }
+})();
+
+document.querySelectorAll('.toggle-row').forEach(row => {
+  row.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+});
+
+document.getElementById('generateBtn').addEventListener('click', () => {
+  const name = document.getElementById('inputName').value.trim();
+  const gender = document.querySelector('#genderRow .toggle-btn.active')?.dataset.value || 'f';
+  const tone = document.querySelector('#toneRow .toggle-btn.active')?.dataset.value || 'flirt';
+  const final = document.getElementById('inputFinal').value.trim();
+
+  // Encode all params into base64 so recipient can't read the URL
+  const payload = JSON.stringify({ n: name, g: gender, t: tone, f: final });
+  const encoded = btoa(unescape(encodeURIComponent(payload)));
+
+  const base = window.location.href.replace(/\/[^\/]*$/, '/');
+  const url = base + 'game.html?d=' + encoded;
+
+  document.getElementById('resultLink').textContent = url;
+  document.getElementById('previewBtn').href = url;
+  document.getElementById('resultSection').classList.add('active');
+  document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const url = document.getElementById('resultLink').textContent;
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✅ Скопировано!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '📋 Скопировать'; btn.classList.remove('copied'); }, 2000);
+  });
+});
+</script>
+</body>
+</html>
